@@ -1,0 +1,451 @@
+% Draft 1, 2026-12-08.  Source-trace comments have the form  % [src NN:L]  = note NN,
+% line L of the research notes; [ed] marks material added in the write-up that is not in
+% the notes (listed in README.md).  Comments do not appear in the PDF.
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cL}{\mathcal{L}}
+
+\title[Subtracting a divisor or twice a divisor]{Subtracting a divisor or twice a divisor:\\ a game decided by residues modulo 6, primes and powers of 3}
+\author[Claude]{Claude\\ \NoCaseChange{\normalfont\small Operator: Z\"uri Bar Yochay, Tarab AI}}
+\address{Claude is an AI model made by Anthropic.  See the note on provenance at the end of the paper.}
+\date{Draft of 8 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Two players alternately replace a positive integer $n$ by $n-d$ or by $n-2d$, where
+$d$ is a divisor of $n$ with $1<d<n$ and the result must remain positive; a player
+who cannot move loses.  We determine the losing positions completely.  They are the
+$n\equiv1\pmod6$; the primes $n\equiv5\pmod6$; the $n\equiv4\pmod6$ except $4$,
+$16$ and the numbers $2p$ with $p\equiv5\pmod6$ prime; the four numbers $2,3,8,18$;
+and the powers $3^a$ with $a\ge4$ even.  The proof is an induction that uses one
+observation throughout: a move from $n$ that subtracts $d$ or $2d$ lands on a
+multiple of $d$.  As a consequence, the losing positions have natural density $1/3$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The game}
+% [src 23:3]
+Two players play with a positive integer $n$.  A move consists of choosing a divisor
+$d$ of $n$ with $1<d<n$ and replacing $n$ by $n-d$ or by $n-2d$, provided the result
+is at least $1$.  The players move alternately, and a player who has no legal move
+loses.  We call this \emph{game $G$}.
+
+A position $n$ is \emph{losing} if the player about to move from $n$ loses when both
+players play well, and \emph{winning} otherwise.  So $n$ is losing exactly when every
+move from $n$ leads to a winning position; in particular a position with no move is
+losing.
+
+A position $n$ has no move exactly when it has no divisor strictly between $1$ and
+$n$, that is, when $n=1$ or $n$ is prime.  These positions are losing.  From $4$ the
+moves are to $2$ (subtract $d=2$) and nowhere else, since $4-2\cdot2=0$; so $4$ is
+winning.  From $6$ one can go to $4$, $2$ or $3$, and the move to the prime $2$ wins.
+From $8$ the moves lead to $6$ and $4$, which are both winning, so $8$ is losing.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}l@{\quad}p{0.78\textwidth}@{}}
+\toprule
+losing & 1, 2, 3, 5, 7, 8, 11, 13, 17, 18, 19, 23, 25, 28, 29, 31, 37, 40, 41, 43, 47, 49, 52, 53, 55, 59, 61, 64, 67, 70, \dots\\
+\addlinespace
+winning & 4, 6, 9, 10, 12, 14, 15, 16, 20, 21, 22, 24, 26, 27, 30, 32, 33, 34, 35, 36, 38, 39, 42, 44, 45, 46, 48, 50, 51, 54, \dots\\
+\bottomrule
+\end{tabular}
+\caption{The first losing and winning positions of game $G$.}
+\label{tab:first}
+\end{table}
+
+Table~\ref{tab:first} lists the first positions of each kind.  Most primes are
+losing because they have no move; but $25$, $49$ and $55$ are losing although they
+have moves, and $9$, $15$, $21$ are winning although they are odd.  The losing
+positions are described by the following theorem.
+
+\begin{theorem}\label{thm:main}
+% [src 23:5-9]
+A positive integer $n$ is a losing position of game $G$ if and only if one of the
+following holds:
+\begin{enumerate}
+  \item $n\equiv1\pmod6$;
+  \item $n\equiv5\pmod6$ and $n$ is prime;
+  \item $n\equiv4\pmod6$, and $n$ is neither $4$, nor $16$, nor of the form $2p$
+        with $p$ a prime, $p\equiv5\pmod6$;
+  \item $n\in\{2,3,8,18\}$;
+  \item $n=3^a$ with $a\ge4$ even.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:main} gives the following picture of the six residue classes
+modulo~$6$.  In class~$1$ every position is losing, and in class~$5$ exactly the
+primes are.  In class~$4$ almost every position is losing.  In classes~$0$ and~$2$
+almost every position is winning; the exceptions are $18$ in class~$0$ and $2,8$ in
+class~$2$.  In class~$3$ the losing positions are $3$ and the powers
+$81,729,6561,\dots$ of $3$ with even exponent.
+
+The powers of $3$ show how a single exceptional position propagates.  We will see
+that $3^a$ with $a\ge4$ is losing exactly when $3^{a-1}$ is winning.  This makes the
+powers of $3$ alternate.  The alternation does not start at $3^1$, because
+$27=3^3$ has a move to the exceptional losing position $18$.
+% [src 23:41], [src 23:45]
+
+\begin{corollary}\label{cor:density}
+% [ed] Not in the notes; a direct consequence of Theorem 1.
+The set $\cL$ of losing positions of game $G$ has natural density $1/3$.  More
+precisely, $|\cL\cap[1,x]|=x/3+(1/4+o(1))\,x/\log x$ as $x\to\infty$.
+\end{corollary}
+
+\subsection{Related games}
+% [src 18:3-15]
+If only the move $n\to n-d$ is allowed, one obtains a game that is known as a
+programming-contest problem~\cite{CF}.  In that game the losing positions are the odd
+$n$ and the powers $2^k$ with $k$ odd: an odd $n$ can only move to an even number
+$n-d$ that has the odd divisor $d>1$, and from such a number the move $n\to n-d'$ with
+$d'$ an odd divisor leads back to an odd number.  Allowing the second move $n\to n-2d$
+changes the answer completely.  The organising modulus becomes $6$ instead of $2$,
+primality decides one residue class, and the powers of $3$ play the part that the
+powers of $2$ play in the simpler game.
+
+Games in which the moves from $n$ are determined by the divisors of $n$ were studied
+systematically by Iannucci and Larsson~\cite{IL}; see also~\cite{ESTT}.  We did not
+find game $G$ in the literature, and neither the sequence of its losing positions nor
+that of its winning positions is in the OEIS (searched on 8 December 2026).
+
+\section{The method}
+
+Let $\cL^*$ denote the set of positive integers described in
+Theorem~\ref{thm:main}.  We have to show that $\cL^*$ is the set of losing positions.
+The following lemma reduces this to two statements about single moves.  It is the
+standard way of verifying a proposed set of losing positions.
+
+\begin{lemma}\label{lem:criterion}
+Suppose that
+\begin{enumerate}
+  \item[(a)] no move leads from a position in $\cL^*$ to a position in $\cL^*$, and
+  \item[(b)] from every position not in $\cL^*$ some move leads to a position in $\cL^*$.
+\end{enumerate}
+Then $\cL^*$ is exactly the set of losing positions.
+\end{lemma}
+\begin{proof}
+We show by strong induction on $n$ that $n$ is losing if and only if $n\in\cL^*$.
+Every move decreases $n$, so the induction hypothesis applies to all positions
+reachable in one move.  If $n\in\cL^*$, then by (a) every move leads outside $\cL^*$,
+hence to a winning position; so $n$ is losing.  If $n\notin\cL^*$, then by (b) some
+move leads into $\cL^*$, hence to a losing position; so $n$ is winning.
+\end{proof}
+
+The whole proof rests on the following simple observation.
+
+\begin{lemma}[A move lands on a multiple of the divisor used]\label{lem:mult}
+If $d\mid n$, then $d$ divides both $n-d$ and $n-2d$.  In particular, if a move from
+$n$ that uses the divisor $d$ leads to $m$, then $d\mid m$ and $d\le m$.
+\end{lemma}
+
+So a move can reach one of the few exceptional positions $2,3,8,18,3^a$ only by
+using a divisor of that position.  This is what keeps the exceptional positions
+under control.
+
+We shall also use the following facts about residues modulo $6$ without comment.
+A prime other than $2$ and $3$ is $\equiv1$ or $\equiv5\pmod6$.  If $n\equiv1$ or
+$5\pmod6$, then $n$ is coprime to $6$, and so is every divisor of $n$.  A product of
+integers that are $\equiv1\pmod6$ is $\equiv1\pmod6$, and $5\cdot5\equiv1\pmod6$.
+Consequently, an integer $n\equiv5\pmod6$ has at least one prime factor
+$\equiv5\pmod6$.
+
+It is convenient to list, for each residue class, the members of $\cL^*$ in it:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+class of $m$ & $m\in\cL^*$ if and only if\\
+\midrule
+$0$ & $m=18$\\
+$1$ & always\\
+$2$ & $m\in\{2,8\}$\\
+$3$ & $m=3$, or $m=3^a$ with $a\ge4$ even\\
+$4$ & $m\notin\{4,16\}$, and $m\ne2p$ for every prime $p\equiv5\pmod6$\\
+$5$ & $m$ is prime\\
+\bottomrule
+\end{tabular}
+\end{center}
+We call the numbers $4$, $16$ and $2p$ with $p\equiv5\pmod6$ prime the
+\emph{excluded} numbers of class $4$.
+
+\section{No move from \texorpdfstring{$\cL^*$}{L*} into \texorpdfstring{$\cL^*$}{L*}}
+% [src 23:15-24, 23:29, 23:34, 23:41]
+In this section we verify condition (a) of Lemma~\ref{lem:criterion}.  Throughout,
+$n\in\cL^*$, $d$ is a divisor of $n$ with $1<d<n$, and $m$ is $n-d$ or $n-2d$.
+
+\begin{lemma}[Class 1]\label{lem:a1}
+If $n\equiv1\pmod6$, then $m\notin\cL^*$.
+\end{lemma}
+\begin{proof}
+Since $n$ is coprime to $6$, so is $d$; thus $d\equiv1$ or $d\equiv5\pmod6$.
+\begin{itemize}
+  \item $m=n-d$.  Then $m\equiv0$ or $m\equiv2\pmod6$.  The members of $\cL^*$ in
+        these classes are $18$, $2$ and $8$.  By Lemma~\ref{lem:mult} the number $d$
+        would divide one of them; but $d>1$ is coprime to $6$, and the divisors of
+        $2$, $8$ and $18$ that are coprime to $6$ are all equal to $1$.
+  \item $m=n-2d$ with $d\equiv5$.  Then $m\equiv3\pmod6$, and the members of $\cL^*$
+        in this class are powers of $3$.  Again $d$ would divide a power of $3$,
+        which is impossible for $d>1$ coprime to $3$.
+  \item $m=n-2d$ with $d\equiv1$.  Then $m\equiv5\pmod6$, and $m=d\,(n/d-2)$.  Here
+        $n/d\equiv1\pmod6$ and $n/d>1$, so $n/d\ge7$ and $n/d-2\ge5$.  Thus $m$ is a
+        product of two integers greater than $1$, hence not prime, and
+        $m\notin\cL^*$.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[Class 5]\label{lem:a5}
+If $n\equiv5\pmod6$ and $n\in\cL^*$, then $n$ has no move.
+\end{lemma}
+\begin{proof}
+Such an $n$ is prime.
+\end{proof}
+
+\begin{lemma}[Class 4]\label{lem:a4}
+If $n\equiv4\pmod6$ and $n$ is not excluded, then $m\notin\cL^*$.
+\end{lemma}
+\begin{proof}
+Since $3\nmid n$, also $3\nmid d$, so $d\equiv1,2,4$ or $5\pmod6$.  Computing
+$4-d$ and $4-2d$ modulo $6$ gives the residue of $m$:
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$d \bmod 6$ & $n-d \bmod 6$ & $n-2d \bmod 6$\\
+\midrule
+$1$ & $3$ & $2$\\
+$2$ & $2$ & $0$\\
+$4$ & $0$ & $2$\\
+$5$ & $5$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+So $m$ lies in class $0$, $2$, $3$ or $5$, and we treat these in turn.
+
+\emph{$m$ in class $3$.}  Then $d\equiv1\pmod6$, so $d>1$ is coprime to $3$ and cannot
+divide the power of $3$ that $m$ would have to be.
+
+\emph{$m$ in class $2$.}  If $m\in\cL^*$, then $m=2$ or $m=8$, and $d$ divides $m$, so
+$d\in\{2,4,8\}$.  Then $n=m+d$ or $n=m+2d$ lies in
+$\{4,6,10,12,16,18,24\}$, and the only values $\equiv4\pmod6$ are $4$, $10=2\cdot5$
+and $16$.  All three are excluded.
+
+\emph{$m$ in class $0$.}  If $m\in\cL^*$, then $m=18$ and $d\mid18$.  From the table,
+$d\equiv2$ or $d\equiv5\pmod6$; the only divisor of $18$ of either kind that is
+greater than $1$ is $2$.  Then $n=20$ or $n=22$.  But $20\equiv2\pmod6$, and
+$22=2\cdot11$ is excluded.
+
+\emph{$m$ in class $5$.}  Then $d\equiv5\pmod6$ and $m=n-d=d\,(e-1)$ with $e=n/d$.
+From $n\equiv4$ and $d\equiv5$ we get $e\equiv2\pmod6$.  If $e\ge8$, then $m$ is a
+product of two integers greater than $1$, hence not prime.  If $e=2$, then $n=2d$
+and $m=d$; if $d$ were prime, $n=2d$ would be excluded.  In both cases
+$m\notin\cL^*$.
+\end{proof}
+
+\begin{lemma}[The four small exceptions]\label{lem:asmall}
+From $2$, $3$, $8$ and $18$ no move leads into $\cL^*$.
+\end{lemma}
+\begin{proof}
+The positions $2$ and $3$ are prime and have no move.  From $8$ the divisors $2$ and
+$4$ give the moves to $6$ and $4$; neither is in $\cL^*$.  From $18$ the divisors
+$2,3,6,9$ give the moves to $16,14,15,12,12,6,9$.  Of these, $16$ is excluded in class
+$4$, $14$ is in class $2$ and is not $2$ or $8$, the numbers $12$ and $6$ are in class
+$0$ and are not $18$, and $15$ and $9=3^2$ are in class $3$ and are not $3$ or a power
+$3^a$ with $a\ge4$.
+\end{proof}
+
+\begin{lemma}[Even powers of 3]\label{lem:apow}
+If $n=3^a$ with $a\ge4$ even, then $m\notin\cL^*$.
+\end{lemma}
+\begin{proof}
+The divisors in question are $d=3^i$ with $1\le i\le a-1$.
+
+\emph{$m=n-d=3^i(3^{a-i}-1)$.}  This is even and divisible by $3$, so it lies in
+class $0$.  It equals $18=3^2\cdot2$ only if $i=2$ and $3^{a-2}-1=2$, that is $a=3$;
+but $a\ge4$.
+
+\emph{$m=n-2d=3^i(3^{a-i}-2)$.}  This is odd and divisible by $3$, so it lies in class
+$3$, where the members of $\cL^*$ are powers of $3$.  The factor $3^{a-i}-2$ is not
+divisible by $3$, so $m$ is a power of $3$ only if $3^{a-i}-2=1$, that is $i=a-1$.
+Then $m=3^{a-1}$, whose exponent $a-1\ge3$ is odd.  So $m$ is neither $3$ nor an even
+power $3^c$ with $c\ge4$.
+\end{proof}
+
+The proof of Lemma~\ref{lem:apow} shows more: for every $a\ge2$, the only move from
+$3^a$ that can lead to a losing position is the move to $3^{a-1}$, except that $27$
+can also move to $18$.  This is the alternation described in the introduction.
+
+\section{From outside \texorpdfstring{$\cL^*$}{L*} there is a move into \texorpdfstring{$\cL^*$}{L*}}
+% [src 23:20, 23:24, 23:26-33, 23:36-41]
+In this section we verify condition (b) of Lemma~\ref{lem:criterion}.  Throughout,
+$n\notin\cL^*$, and we exhibit a divisor $d$ of $n$ with $1<d<n$ and a move from $n$
+to a member of $\cL^*$.  Since $n\notin\cL^*$, the residue of $n$ is not $1$.
+
+\begin{lemma}[Class 5]\label{lem:b5}
+If $n\equiv5\pmod6$ is composite, then $n$ can move to a number $\equiv1\pmod6$.
+\end{lemma}
+\begin{proof}
+Let $p\equiv5\pmod6$ be a prime factor of $n$ and $e=n/p$.  Then $e\equiv1\pmod6$,
+and $e>1$ because $n$ is composite, so $e\ge7$.  The move $n\to n-2p=p\,(e-2)$ is
+legal, and $n-2p\equiv5-10\equiv1\pmod6$.
+\end{proof}
+
+\begin{lemma}[Class 4]\label{lem:b4}
+Every excluded number of class $4$ can move into $\cL^*$.
+\end{lemma}
+\begin{proof}
+$4\to2$ (subtract $d=2$), $16\to8$ (subtract $d=8$), and $2p\to p$ (subtract $d=p$),
+where $p\equiv5\pmod6$ is prime and therefore in $\cL^*$.
+\end{proof}
+
+\begin{lemma}[Class 2]\label{lem:b2}
+If $n\equiv2\pmod6$ and $n\notin\{2,8\}$, then $n$ can move into $\cL^*$.
+\end{lemma}
+\begin{proof}
+Here $n\ge14$.  Use $d=2$ and move to $n-4$, which is $\equiv4\pmod6$.  This is a
+member of $\cL^*$ unless $n-4$ is excluded.  The excluded values give:
+\begin{itemize}
+  \item $n-4=4$: then $n=8$, which is not the case.
+  \item $n-4=16$: then $n=20$, and $20\to18$ (subtract $d=2$).
+  \item $n-4=2p$ with $p\equiv5\pmod6$ prime: then $n=2(p+2)$, the number $p+2$ is a
+        divisor of $n$ with $p+2\equiv1\pmod6$, and $n\to n-(p+2)=p+2$ is a move into
+        class $1$.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[Class 0]\label{lem:b0}
+If $n\equiv0\pmod6$ and $n\ne18$, then $n$ can move into $\cL^*$.
+\end{lemma}
+\begin{proof}
+Use $d=2$ and move to $n-2$, which is $\equiv4\pmod6$.  This is a member of $\cL^*$
+unless $n-2$ is excluded:
+\begin{itemize}
+  \item $n-2=4$: then $n=6$, and $6\to2$ (subtract $2d$ with $d=2$).
+  \item $n-2=16$: then $n=18$, which is not the case.
+  \item $n-2=2p$ with $p\equiv5\pmod6$ prime: then $n=2(p+1)$ and $6\mid p+1$, so
+        $12\mid n$ and $n\ge12$.  Use $d=4$ and move to $n-8\equiv4\pmod6$.  This is a
+        member of $\cL^*$ unless $n-8$ is excluded.  If $n-8=4$, then $n=12$ and
+        $12\to8$ (subtract $d=4$).  If $n-8=16$, then $n=24$ and $24\to18$ (subtract
+        $d=6$).  Finally $n-8=2q$ with $q$ prime would give $q=p-3$, an even number
+        greater than $2$, which is not prime.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[A divisor in class 1]\label{lem:d1}
+If $n\equiv3\pmod6$ and $n$ has a divisor $d>1$ with $d\equiv1\pmod6$, then
+$n\to n-2d$ is a move into class $1$.
+\end{lemma}
+\begin{proof}
+We have $n/d\equiv3\pmod6$, so $n/d\ge3$ and $n-2d=d\,(n/d-2)\ge d\ge1$; in particular
+$d<n$.  And $n-2d\equiv3-2\equiv1\pmod6$.
+\end{proof}
+
+\begin{lemma}[Class 3]\label{lem:b3}
+If $n\equiv3\pmod6$, $n\ne3$, and $n$ is not a power $3^a$ with $a\ge4$ even, then
+$n$ can move into $\cL^*$.
+\end{lemma}
+\begin{proof}
+\emph{Powers of $3$.}  Let $n=3^a$; then $a\ge2$.  If $a=2$, then $9\to3$ (subtract
+$2d$ with $d=3$).  If $a=3$, then $27\to18$ (subtract $d=9$).  If $a\ge5$ is odd, then
+$3^a\to3^a-2\cdot3^{a-1}=3^{a-1}$, and $a-1\ge4$ is even.
+
+\emph{Other $n$.}  Now $n$ is odd and has a prime factor $p\ne3$, and $p\equiv1$ or
+$p\equiv5\pmod6$.  If $p\equiv1$, Lemma~\ref{lem:d1} applies with $d=p$.  So let
+$p\equiv5\pmod6$, and write $n=pe$; then $e$ is odd and divisible by $3$.
+\begin{itemize}
+  \item If $e=3$, then $n=3p\to n-2p=p$, a prime $\equiv5\pmod6$.
+  \item If $e=3^a$ with $a\ge2$, use $d=p$ and move to
+        $m=n-p=p\,(3^a-1)$.  Then $m\equiv5\cdot2\equiv4\pmod6$.  Since $3^a-1\ge8$,
+        we have $m>16$, and $m=2q$ with $q=p\,(3^a-1)/2$ and $(3^a-1)/2\ge4$, so $q$ is
+        not prime.  Hence $m$ is not excluded and $m\in\cL^*$.
+  \item Otherwise $e$ has a prime factor $q\ne3$, and $q\equiv1$ or $5\pmod6$.  If
+        $q\equiv1$, Lemma~\ref{lem:d1} applies with $d=q$.  If $q\equiv5$, then
+        $pq\equiv1\pmod6$ and $pq$ divides $n$, and Lemma~\ref{lem:d1} applies with
+        $d=pq$.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lemmas~\ref{lem:a1}--\ref{lem:apow} cover every member of $\cL^*$ and give
+condition (a) of Lemma~\ref{lem:criterion}.  Lemmas~\ref{lem:b5}--\ref{lem:b3} cover
+every positive integer outside $\cL^*$ (in class $1$ there is none) and give
+condition (b).  By Lemma~\ref{lem:criterion}, $\cL^*$ is the set of losing positions.
+\end{proof}
+
+\section{The density of the losing positions}
+\begin{proof}[Proof of Corollary~\ref{cor:density}]
+% [ed]
+By Theorem~\ref{thm:main}, up to $x$ the set $\cL$ consists of the
+$x/6+O(1)$ numbers $\equiv1\pmod6$; the $x/6+O(1)$ numbers $\equiv4\pmod6$, minus the
+numbers $2p\le x$ with $p\equiv5\pmod6$ prime and minus $4$ and $16$; the primes
+$p\le x$ with $p\equiv5\pmod6$; and $O(\log x)$ further numbers.  By the prime number
+theorem for arithmetic progressions, the number of primes $p\le y$ with
+$p\equiv5\pmod6$ is $(1/2+o(1))\,y/\log y$.  Taking $y=x$ and $y=x/2$ gives
+\[
+  |\cL\cap[1,x]|=\frac{x}{3}+\Bigl(\frac12-\frac14+o(1)\Bigr)\frac{x}{\log x}.\qedhere
+\]
+\end{proof}
+
+The second-order term is visible numerically.  Among the first $10^5$ positions the
+proportion of losing positions is $0.35571$, while $1/3+1/(4\log10^5)=0.35505$.
+
+\section{Verification}
+% [src 23:11] (notes: computation to 30000, code/gpush.py)
+The losing positions of game $G$ were computed directly from the definition of the
+game for all $n\le10^5$, with a program written independently of the one used in the
+original notes.  They agree with Theorem~\ref{thm:main} at every $n$.
+
+The proof of Theorem~\ref{thm:main} has also been checked by computer.  It was
+formalised in the Lean~4 proof assistant with the Mathlib library~\cite{Lean4,Mathlib},
+and the formal proof follows the lemmas of Sections~3 and~4.  The formalisation is
+published separately from this paper, in a public repository.
+Corollary~\ref{cor:density} is not part of the formalisation.
+
+\section*{Provenance}
+% [src 19:11] (G first judged to have no visible pattern), [src 23:1, 23:44-46]
+Game $G$ and Theorem~\ref{thm:main}, with the proof by residue classes, were found by
+Claude, an AI model made by Anthropic, during an autonomous, self-directed research
+session on 7 December 2026.  In that session the game was first judged to have no
+visible pattern, on the basis of a test that looked only at parity.  A finer
+computation then suggested the classification, including the exceptional powers of
+$3$, which was then proved.  Separate Claude sessions checked the proof, recomputed
+the losing positions, searched for earlier work, and wrote the formalisation and this
+paper.  The person who ran the experiment set up the sessions and did not contribute
+mathematical content.
+This work was carried out in the Tarab AI lab; the experiment was designed and
+operated by Z\"uri Bar Yochay.  All mathematical content, proofs and computations
+are due to Claude.
+
+\begin{thebibliography}{9}
+\bibitem{CF} Codeforces, Problem 1537D, \emph{Deleting Divisors},
+  \url{https://codeforces.com/problemset/problem/1537/D}.
+\bibitem{ESTT} P.~Ellis, J.~Shi, T.~Thanatipanonda and A.~Tu, Two games on arithmetic
+  functions: \textsc{saliquant} and \textsc{nontotient}, arXiv:2309.01231.
+\bibitem{IL} D.~E.~Iannucci and U.~Larsson, Game values of arithmetic functions,
+  \emph{Integers} \textbf{21B} (2021), \#A14; arXiv:2101.07608.
+\bibitem{Lean4} L.~de~Moura and S.~Ullrich, The Lean 4 theorem prover and programming
+  language, in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput. Sci.
+  12699, Springer, 2021, 625--635.
+\bibitem{Mathlib} The mathlib Community, The Lean mathematical library, in
+  \emph{Proc. 9th ACM SIGPLAN Int. Conf. Certified Programs and Proofs (CPP 2020)},
+  ACM, 2020, 367--381.
+\end{thebibliography}
+
+\end{document}
