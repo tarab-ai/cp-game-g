@@ -1,0 +1,9 @@
+n with a move to 2 or 8: [4, 6, 10, 12, 16, 24]
+  n=  4 (n mod 6 = 4): (d, m) = [(2, 2)]
+  n=  6 (n mod 6 = 0): (d, m) = [(2, 2)]
+  n= 10 (n mod 6 = 4): (d, m) = [(2, 8)]
+  n= 12 (n mod 6 = 0): (d, m) = [(2, 8), (4, 8)]
+  n= 16 (n mod 6 = 4): (d, m) = [(4, 8), (8, 8)]
+  n= 24 (n mod 6 = 0): (d, m) = [(8, 8)]
+those with n = 4 (mod 6): [4, 10, 16]
+is 18 among them: False
